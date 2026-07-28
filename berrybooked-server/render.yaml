@@ -1,0 +1,23 @@
+# BerryBooked — one-click deploy on Render (render.com)
+# Connect your GitHub repo → New → Blueprint → pick this file.
+services:
+  - type: web
+    name: berrybooked
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: FOUNDER_EMAILS
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        value: berrybooked-verify

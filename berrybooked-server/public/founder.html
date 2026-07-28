@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BerryBooked — Founder console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/theme.css" />
+<style>
+  body { padding: 28px 22px 40px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  /* ---------- header ---------- */
+  .top {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 0 4px 22px; margin-bottom: 26px; border-bottom: 1px solid var(--color-mist);
+  }
+  .top .meta { display: flex; flex-direction: column; }
+  .top .t { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.1; }
+  .top .s { font-size: .78rem; color: var(--color-slate); margin-top: 3px; }
+  .top .internal {
+    font-family: var(--font-body); font-size: .64rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--color-ember-orange);
+    border: 1px solid rgba(255,104,44,.4); border-radius: 20px; padding: 2px 9px; align-self: center;
+  }
+  .top .right { margin-left: auto; }
+  .signout {
+    border: 1px solid var(--color-graphite); background: transparent; color: var(--color-graphite);
+    cursor: pointer; text-decoration: none; font-family: var(--font-display); font-weight: 400;
+    font-size: .9rem; letter-spacing: -.02em; padding: 10px 18px; transition: background .15s, color .15s;
+  }
+  .signout:hover { background: var(--color-graphite); color: #fff; }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 16px; margin-bottom: 20px; }
+  .stat { background: var(--color-canvas-white); border: 1px solid var(--color-mist); border-radius: 8px; padding: 22px 24px; }
+  .stat .k { font-size: .72rem; font-weight: 500; color: var(--color-slate); text-transform: uppercase; letter-spacing: .06em; }
+  .stat .v { font-family: var(--font-display); font-weight: 400; font-size: 2.4rem; letter-spacing: -.03em; color: var(--color-graphite); margin-top: 6px; line-height: 1; }
+
+  /* ---------- panels ---------- */
+  .panel { background: var(--color-canvas-white); border: 1px solid var(--color-mist); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+  .panel h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; letter-spacing: -.02em; color: var(--color-graphite); margin-bottom: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th { text-align: left; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-slate); font-weight: 500; padding: 8px; border-bottom: 1px solid var(--color-mist); }
+  td { padding: 12px 8px; border-bottom: 1px solid var(--color-mist); vertical-align: middle; }
+  .who { font-weight: 600; }
+  .sub { font-size: .74rem; color: var(--color-slate); font-weight: 400; }
+
+  .warn {
+    background: rgba(129,103,41,.08); border: 1px solid rgba(129,103,41,.28); color: var(--color-brass);
+    border-radius: 8px; padding: 12px 16px; font-size: .84rem; font-weight: 500; margin-bottom: 20px;
+  }
+  .err { text-align: center; color: var(--color-slate); padding: 70px 0; font-size: .95rem; }
+
+  /* ---------- badges (tags: 20px radius) ---------- */
+  .badge { display: inline-block; font-size: .7rem; font-weight: 500; padding: 3px 10px; border-radius: 20px; border: 1px solid transparent; letter-spacing: .01em; }
+  .ok   { background: rgba(255,104,44,.10); color: var(--color-ember-orange); border-color: rgba(255,104,44,.35); }
+  .pend { background: rgba(129,103,41,.10); color: var(--color-brass); border-color: rgba(129,103,41,.30); }
+  .none { background: var(--color-fog); color: var(--color-slate); border-color: var(--color-mist); }
+
+  /* ---------- small buttons ---------- */
+  .mini {
+    border: 1px solid var(--color-graphite); background: transparent; color: var(--color-graphite);
+    font-family: var(--font-display); font-weight: 400; font-size: .82rem; letter-spacing: -.02em;
+    padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s, color .15s;
+  }
+  .mini:hover { background: var(--color-graphite); color: #fff; }
+  .mini.solid { background: var(--color-graphite); color: #fff; }
+  .mini.solid:hover { background: #000; }
+
+  /* ---------- connect panel ---------- */
+  .connect { background: var(--color-fog); border: 1px solid var(--color-mist); border-radius: 8px; padding: 18px; margin: 6px 0 12px; }
+  .connect label { display: block; font-size: .68rem; font-weight: 500; color: var(--color-slate); text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 5px 2px; }
+  .connect input {
+    width: 100%; border: 1px solid var(--color-mist); background: var(--color-canvas-white);
+    border-radius: 6px; padding: 10px 13px; font-family: var(--font-body); font-size: .88rem; color: var(--color-graphite); outline: none;
+  }
+  .connect input:focus { border-color: var(--color-graphite); }
+  .connect .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+  code { background: var(--color-fog); border: 1px solid var(--color-mist); border-radius: 4px; padding: 1px 6px; font-size: .78rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo-mark">b</div>
+      <div class="meta">
+        <div class="t">Founder console</div>
+        <div class="s">Your doctors &amp; their WhatsApp connections</div>
+      </div>
+    </div>
+    <span class="internal">Internal</span>
+    <div class="right"><button class="signout" onclick="signOut()">Sign out</button></div>
+  </div>
+
+  <div id="warnBox"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Doctors</div><div class="v" id="stDoctors">–</div></div>
+    <div class="stat"><div class="k">On WhatsApp</div><div class="v" id="stConnected">–</div></div>
+    <div class="stat"><div class="k">Leads (platform)</div><div class="v" id="stLeads">–</div></div>
+    <div class="stat"><div class="k">Appointments</div><div class="v" id="stAppts">–</div></div>
+  </div>
+
+  <div class="panel" id="webhookPanel" style="display:none">
+    <h2>WhatsApp webhook</h2>
+    <div class="sub">
+      One Meta app for the whole platform. Configure once in Meta &gt; WhatsApp &gt; Configuration —
+      every doctor's number routes to their own dashboard automatically by its phone number ID.<br/><br/>
+      Callback URL: <code id="whUrl"></code> &nbsp; Verify token: <code id="whVerify"></code>
+      <br/><span style="display:block;margin-top:6px">Meta requires a public URL — this becomes permanent when the server is deployed.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Doctors</h2>
+    <div id="doctorsBox" class="sub">Loading…</div>
+  </div>
+
+  <div class="err" id="errBox" style="display:none"></div>
+</div>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
+  const attr = (s) => String(s ?? "").replaceAll("'", "\\'");
+  const when = (iso) => iso ? new Date(iso).toLocaleString([], {day:"2-digit", month:"short", year:"2-digit"}) : "—";
+
+  let token = null, sb = null;
+  try {
+    const cfg = await fetch("/api/config").then(r => r.json());
+    if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) location.replace("/founder-login.html");
+      token = s.session?.access_token;
+    }
+  } catch {}
+
+  const authHeaders = () => token ? { authorization: "Bearer " + token } : {};
+
+  window.signOut = async () => {
+    try { if (sb) await sb.auth.signOut(); } catch {}
+    location.replace("/founder-login.html");
+  };
+
+  async function load() {
+    const r = await fetch("/api/founder/stats", { headers: authHeaders() });
+    if (!r.ok) {
+      const e = await r.json().catch(() => ({}));
+      // A signed-in non-founder shouldn't be here — send them to the founder door.
+      if (r.status === 401) return location.replace("/founder-login.html");
+      document.querySelector(".stats").style.display = "none";
+      document.querySelectorAll(".panel").forEach(p => p.style.display = "none");
+      $("errBox").style.display = "";
+      $("errBox").textContent = r.status === 403
+        ? "This account doesn't have founder access."
+        : (e.error || "Could not load — are you signed in?");
+      return;
+    }
+    const d = await r.json();
+    if (d.warning) $("warnBox").innerHTML = `<div class="warn">${esc(d.warning)}</div>`;
+    $("stDoctors").textContent = d.totals.doctors ?? "?";
+    $("stConnected").textContent = d.totals.connected;
+    $("stLeads").textContent = d.totals.leads;
+    $("stAppts").textContent = d.totals.appointments;
+
+    $("webhookPanel").style.display = "";
+    $("whUrl").textContent = d.webhookUrl;
+    $("whVerify").textContent = d.verifyToken;
+
+    $("doctorsBox").innerHTML = d.doctors.length ? `
+      <table>
+        <tr><th>Doctor / clinic</th><th>Joined</th><th>Activity</th><th>WhatsApp</th><th></th></tr>
+        ${d.doctors.map((doc, i) => {
+          const c = doc.clinic;
+          const wa = c?.whatsapp || { number: "", phoneNumberId: "", hasToken: false };
+          return `
+          <tr>
+            <td class="who">${esc(doc.name || (c ? c.name : "—"))}
+              <br/><span class="sub">${esc(doc.email)}${doc.specialty ? " · " + esc(doc.specialty) : ""}${c ? " · " + esc(c.name) : ""}</span></td>
+            <td class="sub">${when(doc.created_at)}${doc.confirmed === false ? "<br/>unconfirmed" : ""}</td>
+            <td class="sub">${c ? `${c.leads} leads · ${c.appointments} appts · ${c.conversations} chats` : "no clinic yet (hasn't opened the dashboard)"}</td>
+            <td>
+              ${wa.hasToken && wa.phoneNumberId
+                ? `<span class="badge ok">Connected</span><br/><span class="sub">${esc(wa.number || wa.phoneNumberId)}</span>`
+                : wa.number
+                  ? `<span class="badge pend">Requested</span><br/><span class="sub">${esc(wa.number)}</span>`
+                  : `<span class="badge none">No number</span>`}
+            </td>
+            <td style="white-space:nowrap">
+              ${c ? `<button class="mini solid" onclick="toggleConnect(${i})">Connect</button>
+              <a class="mini" href="/simulator.html?clinic=${encodeURIComponent(c.id)}" target="_blank">Test bot</a>` : ""}
+            </td>
+          </tr>
+          ${c ? `
+          <tr id="connect-${i}" style="display:none"><td colspan="5">
+            <div class="connect">
+              <label>WhatsApp number</label>
+              <input id="num-${i}" value="${esc(wa.number)}" placeholder="+91 98xxxxxx00" />
+              <label>Phone number ID (Meta &gt; WhatsApp &gt; API Setup)</label>
+              <input id="pid-${i}" value="${esc(wa.phoneNumberId)}" placeholder="1234567890xxxxx" />
+              <label>Access token</label>
+              <input id="tok-${i}" placeholder="${wa.hasToken ? "token saved — paste to replace" : "paste the Meta access token"}" />
+              <div class="row">
+                <button class="mini solid" onclick="saveConnect(${i}, '${attr(c.id)}')">Save connection</button>
+                <span class="sub" id="msg-${i}"></span>
+              </div>
+            </div>
+          </td></tr>` : ""}`;
+        }).join("")}
+      </table>` : "No doctors yet.";
+  }
+
+  window.toggleConnect = (i) => {
+    const row = $("connect-" + i);
+    row.style.display = row.style.display === "none" ? "" : "none";
+  };
+
+  window.saveConnect = async (i, clinicId) => {
+    const body = {
+      number: $("num-" + i).value.trim(),
+      phoneNumberId: $("pid-" + i).value.trim(),
+    };
+    if ($("tok-" + i).value.trim()) body.token = $("tok-" + i).value.trim();
+    $("msg-" + i).textContent = "Saving…";
+    const r = await fetch("/api/founder/clinics/" + encodeURIComponent(clinicId) + "/whatsapp", {
+      method: "PATCH",
+      headers: { "content-type": "application/json", ...authHeaders() },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) { $("msg-" + i).textContent = (await r.json()).error || "Could not save"; return; }
+    $("msg-" + i).textContent = "Saved";
+    load();
+  };
+
+  load();
+</script>
+</body>
+</html>

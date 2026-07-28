@@ -1,0 +1,86 @@
+============================================================
+BerryBooked — How to run the project
+============================================================
+
+The app is TWO processes that run at the same time:
+  1. Node server  (web dashboard, simulator, booking, DB)   -> port 3000
+  2. Python AI service (the AI reply brain / Gemini)         -> port 8000
+
+Open TWO terminals and keep both running.
+
+------------------------------------------------------------
+ONE-TIME SETUP (only the first time)
+------------------------------------------------------------
+
+# --- Node server ---
+cd berrybooked-server
+npm install
+# copy the env template and fill it in (Gemini key, Supabase, etc.)
+copy .env.example .env            # Windows
+# cp .env.example .env            # macOS / Linux
+
+# --- Python AI service ---
+cd berrybooked-server/ai_service
+python -m venv .venv
+.venv\Scripts\activate            # Windows (PowerShell/CMD)
+# source .venv/bin/activate       # macOS / Linux
+pip install -r requirements.txt
+copy .env.example .env            # then paste your GEMINI_API_KEY into it
+# cp .env.example .env            # macOS / Linux
+
+
+------------------------------------------------------------
+RUN THE APP (every time)
+------------------------------------------------------------
+
+# ---- Terminal 1 : Python AI service (start this FIRST) ----
+cd berrybooked-server/ai_service
+.venv\Scripts\activate            # Windows
+# source .venv/bin/activate       # macOS / Linux
+uvicorn main:app --port 8000
+# (dev / auto-reload:)  uvicorn main:app --reload --port 8000
+
+# ---- Terminal 2 : Node server ----
+cd berrybooked-server
+npm start
+# (dev / auto-reload:)  npm run dev
+
+
+------------------------------------------------------------
+OPEN IN BROWSER
+------------------------------------------------------------
+
+Login / dashboard :  http://localhost:3000/
+Simulator (test AI):  http://localhost:3000/simulator.html
+
+
+------------------------------------------------------------
+QUICK HEALTH CHECKS
+------------------------------------------------------------
+
+curl http://localhost:8000/health     -> {"ok":true,"llm":true}
+curl http://localhost:3000/health      -> {"ok":true,"storage":"supabase"}
+
+# Test the whole AI flow through Node:
+curl -X POST http://localhost:3000/api/simulate -H "content-type: application/json" -d "{\"phone\":\"+919876500001\",\"text\":\"how much for a session?\"}"
+
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- Start the Python AI service before (or alongside) the Node server.
+- If the AI service is down, the Node bot still replies using a built-in
+  rule-based fallback, so chats never break.
+- GEMINI_API_KEY lives in  berrybooked-server/ai_service/.env
+- AI_SERVICE_URL (in the Node .env) must point at the Python service;
+  it defaults to http://localhost:8000 if not set.
+- Requires: Node >= 20 and Python >= 3.10.
+- To stop either process: press Ctrl + C in its terminal.
+
+
+------------------------------------------------------------
+(OPTIONAL) Legacy static dashboard  ->  the /berrybooked folder
+------------------------------------------------------------
+cd berrybooked
+python -m http.server 8080
+# then open http://localhost:8080/index.html

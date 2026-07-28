@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BerryBooked — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/theme.css" />
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .card { width: 100%; max-width: 420px; padding: 44px 40px 34px; }
+  .head { margin-bottom: 32px; }
+  .head .brand { margin-bottom: 22px; }
+  .head h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -.03em; }
+  .head p { color: var(--color-steel); font-size: .95rem; margin-top: 8px; }
+  .rule { width: 32px; height: 2px; background: var(--color-ember-orange); margin-top: 18px; }
+
+  .bb-tabs { margin-bottom: 24px; }
+  .field { margin-bottom: 16px; }
+  .field:last-of-type { margin-bottom: 0; }
+
+  .primary-wrap { margin-top: 22px; }
+  .switch { margin-top: 20px; font-size: .85rem; color: var(--color-slate); }
+
+  .divide { margin: 24px 0; }
+  #msg { margin-top: 16px; text-align: center; }
+  .foot { margin-top: 22px; text-align: center; font-size: .74rem; color: var(--color-slate); }
+
+  .gbtn svg { flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="card bb-card">
+  <div class="head">
+    <div class="brand">
+      <div class="logo-mark">b</div>
+      <div class="wordmark">BerryBooked</div>
+    </div>
+    <h1>Sign in</h1>
+    <p>Your AI receptionist, and everything it books — on one dashboard.</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="bb-tabs">
+    <button id="tabEmail" class="bb-tab on" onclick="showPane('email')">Email</button>
+    <button id="tabPhone" class="bb-tab" onclick="showPane('phone')">Phone</button>
+  </div>
+
+  <!-- ---------- Email / password ---------- -->
+  <div class="bb-pane on" id="paneEmail">
+    <div class="field">
+      <label class="bb-label" for="email">Email</label>
+      <input class="bb-input" id="email" type="email" placeholder="you@clinic.com" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label class="bb-label" for="pass">Password</label>
+      <input class="bb-input" id="pass" type="password" placeholder="••••••••"
+        autocomplete="current-password" onkeydown="if(event.key==='Enter')loginEmail()" />
+    </div>
+    <div class="primary-wrap">
+      <button class="bb-btn bb-btn--full" id="btnEmail" onclick="loginEmail()">Sign in</button>
+    </div>
+    <div class="switch">New here? <a class="link-accent" href="/signup.html">Create an account</a></div>
+  </div>
+
+  <!-- ---------- Phone OTP ---------- -->
+  <div class="bb-pane" id="panePhone">
+    <div id="phoneStep1">
+      <div class="field">
+        <label class="bb-label" for="phone">Phone number</label>
+        <input class="bb-input" id="phone" type="tel" placeholder="+91 98xxxxxx00"
+          onkeydown="if(event.key==='Enter')sendOtp()" />
+      </div>
+      <div class="primary-wrap">
+        <button class="bb-btn bb-btn--full" id="btnOtp" onclick="sendOtp()">Send code</button>
+      </div>
+    </div>
+    <div id="phoneStep2" style="display:none">
+      <div class="field">
+        <label class="bb-label" for="otp">Enter the 6-digit code</label>
+        <input class="bb-input" id="otp" inputmode="numeric" maxlength="6" placeholder="123456"
+          onkeydown="if(event.key==='Enter')verifyOtp()" />
+      </div>
+      <div class="primary-wrap">
+        <button class="bb-btn bb-btn--full" id="btnVerify" onclick="verifyOtp()">Verify &amp; sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bb-or divide">or</div>
+
+  <button class="bb-btn bb-btn--ghost bb-btn--full gbtn" onclick="loginGoogle()">
+    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41.4 35.4 44 30.1 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+    Continue with Google
+  </button>
+
+  <div class="bb-msg" id="msg"></div>
+  <div class="foot" id="foot">BerryBooked · AI receptionist for clinics</div>
+</div>
+
+<script type="module">
+  // Auth works in two modes:
+  //   1. Supabase mode — /api/config returns keys; email, phone-OTP
+  //      and Google all go through Supabase.
+  //   2. Local mode — email+password checked by the server against
+  //      ADMIN_EMAIL / ADMIN_PASSWORD in .env.
+  let supabase = null;
+
+  const msg = document.getElementById("msg");
+  const show = (t, cls) => { msg.textContent = t; msg.className = "bb-msg " + (cls || ""); };
+  const done = () => { localStorage.setItem("bb_session", "1"); location.href = "/dashboard.html"; };
+
+  window.showPane = (which) => {
+    document.getElementById("paneEmail").classList.toggle("on", which === "email");
+    document.getElementById("panePhone").classList.toggle("on", which === "phone");
+    document.getElementById("tabEmail").classList.toggle("on", which === "email");
+    document.getElementById("tabPhone").classList.toggle("on", which === "phone");
+    show("");
+  };
+
+  try {
+    const cfg = await fetch("/api/config").then(r => r.json());
+    if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      supabase = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      // Returning from a Google OAuth redirect? Session is ready — go in.
+      const { data } = await supabase.auth.getSession();
+      if (data.session) done();
+    } else {
+      document.getElementById("foot").textContent =
+        "Local login mode — connect Supabase in .env for Google & phone sign-in";
+    }
+  } catch { /* offline config fetch — fall back to local mode */ }
+
+  window.loginEmail = async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("pass").value;
+    if (!email || !password) return show("Enter email and password", "bb-msg--err");
+    const btn = document.getElementById("btnEmail");
+    btn.disabled = true; show("Signing in…");
+    try {
+      if (supabase) {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw new Error(error.message);
+      } else {
+        const r = await fetch("/api/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        if (!r.ok) throw new Error((await r.json()).error || "Login failed");
+      }
+      show("Welcome back!", "bb-msg--ok");
+      done();
+    } catch (e) {
+      show(e.message, "bb-msg--err");
+    } finally { btn.disabled = false; }
+  };
+
+  window.sendOtp = async () => {
+    if (!supabase) return show("Phone login needs Supabase — add keys to .env first", "bb-msg--err");
+    const phone = document.getElementById("phone").value.replace(/\s+/g, "");
+    if (!phone.startsWith("+")) return show("Use international format, e.g. +9198…", "bb-msg--err");
+    const btn = document.getElementById("btnOtp");
+    btn.disabled = true; show("Sending code…");
+    const { error } = await supabase.auth.signInWithOtp({ phone });
+    btn.disabled = false;
+    if (error) return show(error.message, "bb-msg--err");
+    document.getElementById("phoneStep1").style.display = "none";
+    document.getElementById("phoneStep2").style.display = "block";
+    show("Code sent", "bb-msg--ok");
+  };
+
+  window.verifyOtp = async () => {
+    const phone = document.getElementById("phone").value.replace(/\s+/g, "");
+    const token = document.getElementById("otp").value.trim();
+    const btn = document.getElementById("btnVerify");
+    btn.disabled = true; show("Verifying…");
+    const { error } = await supabase.auth.verifyOtp({ phone, token, type: "sms" });
+    btn.disabled = false;
+    if (error) return show(error.message, "bb-msg--err");
+    show("Welcome!", "bb-msg--ok");
+    done();
+  };
+
+  window.loginGoogle = async () => {
+    if (!supabase) return show("Google login needs Supabase — add keys to .env first", "bb-msg--err");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + "/login.html" },
+    });
+    if (error) show(error.message, "bb-msg--err");
+  };
+</script>
+</body>
+</html>

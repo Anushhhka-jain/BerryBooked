@@ -1,0 +1,111 @@
+BERRYBOOKED — COMPETITOR FEATURE GAP ANALYSIS
+Researched: 16 July 2026
+Sources: AiSensy, Wati, respond.io, Quad One (WhatsApp healthcare bots);
+Practo Ray, Eka Care, Jio KiviHealth (India clinic software);
+Viva AI, Fase AI, Confido Health, NextLevel AI, Plivo (AI receptionists)
+
+==================================================================
+WHAT BERRYBOOKED ALREADY HAS (for reference)
+==================================================================
+- AI WhatsApp receptionist (LLM + rule fallback), books real slots
+- Multi-tenant: each doctor = own clinic, own data, own WhatsApp number
+- Doctor dashboard: leads pipeline, appointments, live chat viewer
+- Week calendar + Google Calendar links + ICS feed
+- Patient profiles: visit history, doctor notes
+- Treatment plans with auto-scheduling (N sessions/week for M weeks)
+- Founder console: users, activity, WhatsApp connection management
+- Hindi/Hinglish/Marathi language matching in chat
+
+==================================================================
+FEATURES COMPETITORS HAVE THAT WE DON'T (prioritized)
+==================================================================
+
+--- HIGH PRIORITY (patients/doctors expect these on day one) ---
+
+1. APPOINTMENT REMINDERS (all competitors: Practo Ray, Eka Care,
+   AiSensy, Wati, Viva AI)
+   Automatic WhatsApp reminder 24h + 1h before the visit, with
+   "Confirm / Reschedule / Cancel" buttons. Biggest no-show killer;
+   we book appointments but never remind anyone.
+
+2. NO-SHOW RECOVERY + RESCHEDULING FLOW (Viva AI, Confido, Fase AI)
+   If patient cancels or doesn't show, bot automatically offers the
+   next free slots. AI receptionist vendors claim 30-50% no-show cuts.
+
+3. WHATSAPP INTERACTIVE MESSAGES (AiSensy, Wati, respond.io)
+   Real WhatsApp buttons and list menus ("Pick a slot: [Mon 5PM]
+   [Tue 10AM]") instead of typing free text. Meta supports this
+   natively; big usability jump.
+
+4. BROADCAST / CAMPAIGN MESSAGES (AiSensy, Wati core feature)
+   Doctor sends one message to all/filtered patients: holiday notice,
+   new service, health camp. Needs Meta template approval flow.
+
+5. HUMAN HANDOFF / TEAM INBOX (Wati, respond.io, Quad One)
+   "Talk to the doctor" pauses the bot and pings the doctor; doctor
+   replies from the dashboard chat (we display chats read-only today).
+
+--- MEDIUM PRIORITY (become table stakes as clinics grow) ---
+
+6. PAYMENTS & BILLING (Practo Ray, Eka Care; Viva AI collects via chat)
+   Collect consultation fee / booking deposit via UPI or Razorpay link
+   in the WhatsApp chat; invoice + payment status on the dashboard.
+
+7. DIGITAL PRESCRIPTIONS / EMR-LITE (Practo Ray, KiviHealth, Eka Care)
+   Doctor writes an Rx on the dashboard, patient receives PDF on
+   WhatsApp. India-specific: ABDM/FHIR compliance is Eka Care's moat.
+
+8. RECALL / REACTIVATION CAMPAIGNS (Viva AI, PatientXpress)
+   "Patients not seen in 90 days" automatically get a friendly check-in
+   nudge; physio equivalent: unfinished treatment plans get follow-ups.
+
+9. INTAKE FORMS BEFORE THE VISIT (Viva AI, Fase AI, NextLevel)
+   Bot collects symptoms/history via chat before the appointment and
+   attaches summary to the patient profile for the doctor.
+
+10. REVIEWS & REPUTATION (Practo, Viva AI, Eka Care via Google Profile)
+    After a completed visit, bot asks for a Google review link tap.
+    Cheap growth loop for the clinic.
+
+11. ANALYTICS & REPORTS (Practo Ray, AiSensy, Wati)
+    Weekly digest: bookings, revenue, response rate, busiest hours,
+    lead conversion funnel. We show live counts only, no trends.
+
+--- LOWER PRIORITY / DIFFERENTIATORS LATER ---
+
+12. VOICE CALLS AI (Viva AI, Fase AI, Plivo — answer phone calls too)
+    Missed-call-to-WhatsApp is the cheap Indian version: patient calls,
+    gets an automatic WhatsApp "Hi! Book here" message.
+
+13. MULTI-DOCTOR / MULTI-BRANCH (Practo Ray, KiviHealth)
+    Several doctors per clinic with per-doctor calendars and staff
+    roles/permissions. Our schema has clinic_members ready but no UI.
+
+14. TWO-WAY GOOGLE CALENDAR SYNC (most US AI receptionists)
+    We have add-links + ICS feed; true sync (busy slots block booking)
+    needs Google OAuth.
+
+15. WAITLIST AUTO-FILL (dental AI receptionists)
+    Cancellation triggers "a slot opened up today 5 PM" to waitlisted
+    patients; fills gaps automatically.
+
+16. VACCINE/FOLLOW-UP SCHEDULES & SPECIALTY CHARTS (KiviHealth)
+    Structured clinical templates per specialty.
+
+17. PATIENT APP / PORTAL (Eka Care)
+    Patients see their records, upcoming visits, prescriptions.
+    WhatsApp probably covers this for our segment — low urgency.
+
+==================================================================
+QUICK TAKE — WHERE WE WIN ALREADY
+==================================================================
+- Most WhatsApp bot platforms (Wati/AiSensy) are generic marketing
+  tools: no real slot engine, no treatment plans, no clinic dashboard.
+- Most clinic software (Practo Ray/KiviHealth) has weak/no WhatsApp AI;
+  reminders are SMS templates, not conversations.
+- Nobody in the India segment combines: real AI conversation + real
+  booking engine + treatment-plan auto-scheduling + zero-setup for the
+  doctor (founder does the WhatsApp connect). That's our wedge.
+
+SUGGESTED BUILD ORDER: 1 → 3 → 5 → 2 → 6 → 11
+(reminders, buttons, handoff, no-show recovery, payments, reports)

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BerryBooked — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">BerryBooked<span class="dot">.</span></div>
+
+    <div class="profile">
+      <div class="avatar">MK</div>
+      <div>
+        <div class="name">Dr. Meera Kulkarni</div>
+        <div class="role">Kulkarni Physio Care</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="active">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        Dashboard
+      </a>
+      <a href="appointments.html">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+        Appointments
+      </a>
+      <a href="conversations.html">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>
+        Conversations
+      </a>
+      <a href="leads.html">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8h5M19.5 5.5v5"/></svg>
+        Leads
+      </a>
+      <a href="settings.html">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <a class="logout" href="#" onclick="toast('Signed out (demo)'); return false;">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Log out
+    </a>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <h1 class="hello">Hello, Dr. Meera!</h1>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+        <input type="search" placeholder="Search patients, leads…" aria-label="Search" />
+      </div>
+      <button class="bell" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+
+    <div class="grid">
+
+      <!-- Care team -->
+      <section class="card">
+        <h3>Care team</h3>
+        <div id="team"></div>
+        <a class="see-more" href="settings.html">See more →</a>
+      </section>
+
+      <!-- New leads -->
+      <section class="card">
+        <h3>New leads (auto-captured)</h3>
+        <div id="leadRows"></div>
+        <a class="see-more" href="leads.html">See more →</a>
+      </section>
+
+      <!-- Right rail with rings -->
+      <aside class="rail" style="grid-row: span 2;">
+        <div class="ring-card">
+          <div class="label">Response rate</div>
+          <div class="ring" data-pct="98" data-color="#ff682c" data-detail="47 of 48 messages answered within 1 min" role="img" aria-label="Response rate 98%"></div>
+        </div>
+        <div class="ring-card">
+          <div class="label">Slots filled</div>
+          <div class="ring" data-pct="76" data-color="#816729" data-detail="19 of 25 slots booked this week" role="img" aria-label="Slots filled 76%"></div>
+        </div>
+        <div class="ring-card">
+          <div class="label">Patient rating</div>
+          <div class="ring" data-pct="92" data-color="#202020" data-detail="Avg 4.6 / 5 across 38 reviews" role="img" aria-label="Patient rating 92%"></div>
+        </div>
+        <a class="see-more" href="leads.html">See more →</a>
+      </aside>
+
+      <!-- Schedule -->
+      <section class="card">
+        <h3>My schedule</h3>
+        <div class="cal">
+          <div class="cal-head">
+            <button aria-label="Previous month">‹</button>
+            <span>July 2026</span>
+            <button aria-label="Next month">›</button>
+          </div>
+          <table>
+            <thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead>
+            <tbody>
+              <tr><td class="dim">29</td><td class="dim">30</td><td>1</td><td>2</td><td>3</td><td class="today">4</td><td>5</td></tr>
+              <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+              <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+              <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+              <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="dim">1</td><td class="dim">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Today's appointments -->
+      <section class="card">
+        <h3>Today's appointments</h3>
+        <div id="todaySlots"></div>
+        <a class="see-more" href="appointments.html">See more →</a>
+      </section>
+
+      <!-- Weekly performance (interactive chart) -->
+      <section class="card chart-card" style="grid-column: 1 / -1;">
+        <div class="chart-head">
+          <h3>Bookings &amp; leads — last 7 days</h3>
+          <div class="chart-legend">
+            <span class="lg lg-ember">Bookings</span>
+            <span class="lg lg-brass">Leads</span>
+          </div>
+        </div>
+        <div class="chart" id="weekChart"></div>
+      </section>
+
+      <!-- Recent conversations -->
+      <section class="card col-span-2">
+        <h3>Recent WhatsApp conversations</h3>
+        <div class="convo-cards" id="convoCards"></div>
+        <a class="see-more" href="conversations.html">See more →</a>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Care team
+  const teamBox = document.getElementById("team");
+  TEAM.forEach(m => teamBox.appendChild(el(`
+    <div class="row">
+      <div class="avatar">${m.initials}</div>
+      <div class="txt"><div class="t">${m.name}</div><div class="s">${m.role}</div></div>
+      <button class="action" aria-label="Message ${m.name}" onclick="toast('Opening chat with ${m.name.split(' ')[0]} (demo)')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>
+      </button>
+    </div>`)));
+
+  // New leads (top 3)
+  const leadBox = document.getElementById("leadRows");
+  LEADS.slice(0, 3).forEach(l => leadBox.appendChild(el(`
+    <div class="row">
+      <div class="avatar">${l.name.split(" ").map(w => w[0]).join("").slice(0,2)}</div>
+      <div class="txt"><div class="t">${l.name}</div><div class="s">${l.service} · ${l.source}</div></div>
+      <span class="chip ${chipFor(l.stage)}">${l.stage}</span>
+    </div>`)));
+
+  // Today's slots (first 3)
+  const slotBox = document.getElementById("todaySlots");
+  APPOINTMENTS.filter(a => a.day === "today").slice(0, 3).forEach(a => slotBox.appendChild(el(`
+    <div class="slot">
+      <div class="num">${a.time}</div>
+      <div class="txt"><div class="t">${a.patient}</div><div class="s">${a.service}</div></div>
+      <span class="chip ${chipFor(a.status)}">${statusLabel(a.status)}</span>
+    </div>`)));
+
+  // Conversation previews (first 2)
+  const convoBox = document.getElementById("convoCards");
+  CONVERSATIONS.slice(0, 2).forEach(c => {
+    const lastAI = [...c.messages].reverse().find(m => m.from === "ai");
+    convoBox.appendChild(el(`
+      <a class="convo-card" href="conversations.html">
+        <div class="who">
+          <div class="avatar" style="width:36px;height:36px;font-size:0.78rem;">${c.initials}</div>
+          <div><div class="t">${c.name}</div><div class="s">${c.time} · <b>${c.tag}</b></div></div>
+        </div>
+        <div class="preview">AI: “${lastAI.text.slice(0, 110)}${lastAI.text.length > 110 ? "…" : ""}”</div>
+      </a>`));
+  });
+</script>
+</body>
+</html>

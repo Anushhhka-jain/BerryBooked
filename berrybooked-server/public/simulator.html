@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BerryBooked — Patient Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/theme.css" />
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .phone {
+    width: 100%; max-width: 420px; background: var(--color-canvas-white);
+    border: 1px solid var(--color-mist); border-radius: 20px;
+    display: flex; flex-direction: column; height: min(88vh, 760px); overflow: hidden;
+  }
+  .head {
+    background: var(--color-graphite); color: #fff;
+    padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+  }
+  .head .av {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; color: var(--color-graphite); display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 400; font-size: 1.05rem;
+  }
+  .head .t { font-family: var(--font-display); font-weight: 400; font-size: 1rem; letter-spacing: -.02em; }
+  .head .s { font-size: .72rem; color: rgba(255,255,255,.65); margin-top: 1px; }
+  .head .badge {
+    margin-left: auto; font-size: .62rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 20px;
+  }
+  .head .badge.link { text-decoration: none; color: inherit; }
+  .head .badge.link:hover { background: rgba(255,255,255,.24); }
+
+  .chat {
+    flex: 1; overflow-y: auto; padding: 18px 14px;
+    display: flex; flex-direction: column; gap: 10px; background: var(--color-fog);
+  }
+  .b {
+    max-width: 78%; padding: 10px 13px; border-radius: 10px;
+    font-size: .88rem; line-height: 1.5; white-space: pre-wrap;
+  }
+  .b.me { align-self: flex-end; background: var(--color-ash); border-bottom-right-radius: 3px; }
+  .b.ai { align-self: flex-start; background: var(--color-canvas-white); border: 1px solid var(--color-mist); border-bottom-left-radius: 3px; }
+  .b .m { display: block; font-size: .62rem; color: var(--color-slate); margin-top: 4px; text-align: right; }
+  .typing { align-self: flex-start; color: var(--color-slate); font-size: .8rem; padding: 4px 8px; display: none; }
+
+  .bar { display: flex; gap: 8px; padding: 12px; background: var(--color-canvas-white); border-top: 1px solid var(--color-mist); }
+  .bar input {
+    flex: 1; border: 1px solid var(--color-mist); background: var(--color-canvas-white);
+    border-radius: 200px; padding: 12px 16px; font-family: var(--font-body); font-size: .9rem; color: var(--color-graphite); outline: none;
+  }
+  .bar input:focus { border-color: var(--color-graphite); }
+  .bar button {
+    width: 46px; height: 46px; border: none; border-radius: 50%;
+    background: var(--color-graphite); color: #fff; cursor: pointer;
+    display: grid; place-items: center; transition: background .15s;
+  }
+  .bar button:hover { background: #000; }
+  .hints { display: flex; gap: 6px; padding: 0 12px 12px; flex-wrap: wrap; background: var(--color-canvas-white); }
+  .hints button {
+    border: 1px solid var(--color-mist); background: var(--color-canvas-white); color: var(--color-graphite);
+    font-family: var(--font-body); font-size: .72rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 200px; cursor: pointer; transition: border-color .15s;
+  }
+  .hints button:hover { border-color: var(--color-graphite); }
+</style>
+</head>
+<body>
+<script>
+  // Auth guard — must be signed in (login.html sets bb_session)
+  if (!localStorage.getItem("bb_session")) location.replace("/login.html");
+</script>
+<div class="phone">
+  <div class="head">
+    <div class="av">K</div>
+    <div>
+      <div class="t">Kulkarni Physio Care</div>
+      <div class="s">BerryBooked AI · replies instantly</div>
+    </div>
+    <span class="badge">Simulator</span>
+    <a class="badge link" href="/dashboard.html" style="margin-left:8px" title="Back to dashboard">Dashboard</a>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="b ai">Hello! 👋 Welcome to Kulkarni Physio Care. I can help with appointments, pricing, and timings. What can I do for you?<span class="m">now</span></div>
+  </div>
+  <div class="typing" id="typing">typing…</div>
+
+  <div class="hints">
+    <button onclick="quick('How much do you charge?')">💰 Pricing</button>
+    <button onclick="quick('Any slots available today?')">📅 Book today</button>
+    <button onclick="quick('Where is the clinic?')">📍 Address</button>
+    <button onclick="quick('My back hurts, is it serious?')">🩺 Medical Q (test routing)</button>
+  </div>
+
+  <div class="bar">
+    <input id="inp" placeholder="Message" autocomplete="off"
+      onkeydown="if(event.key==='Enter')send()" />
+    <button onclick="send()" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const chat = document.getElementById("chat");
+  const inp = document.getElementById("inp");
+  const typing = document.getElementById("typing");
+  const phone = "sim-" + Math.random().toString(36).slice(2, 8);
+  // Which clinic is this chat for? Priority:
+  //   1. ?clinic=<id> from the dashboard's "Open patient chat" link
+  //   2. the signed-in doctor's own clinic (resolved below)
+  //   3. server default (first clinic) as a last resort
+  let clinicId = new URLSearchParams(location.search).get("clinic");
+
+  let lastSeen = new Date().toISOString();
+
+  function bubble(text, who, label) {
+    const d = document.createElement("div");
+    d.className = "b " + who;
+    d.textContent = text;
+    const m = document.createElement("span");
+    m.className = "m";
+    m.textContent = (label ? label + " · " : "") + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    d.appendChild(m);
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  // Quick-reply buttons under the last bot message (like WhatsApp)
+  function renderButtons(buttons) {
+    document.querySelectorAll(".qr").forEach(el => el.remove());
+    if (!buttons?.length) return;
+    const box = document.createElement("div");
+    box.className = "qr";
+    box.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;align-self:flex-start";
+    for (const b of buttons) {
+      const btn = document.createElement("button");
+      btn.textContent = b.title;
+      btn.style.cssText = "border:1px solid #202020;color:#202020;background:#fff;border-radius:200px;padding:7px 14px;font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer";
+      btn.onclick = () => { box.remove(); inp.value = b.title; send(); };
+      box.appendChild(btn);
+    }
+    chat.appendChild(box);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  async function send() {
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = "";
+    document.querySelectorAll(".qr").forEach(el => el.remove());
+    bubble(text, "me");
+    typing.style.display = "block";
+    try {
+      const r = await fetch("/api/simulate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone, text, clinic: clinicId || undefined }),
+      });
+      const data = await r.json();
+      typing.style.display = "none";
+      lastSeen = new Date().toISOString();
+      if (data.reply) bubble(data.reply, "ai");
+      renderButtons(data.buttons);
+    } catch (e) {
+      typing.style.display = "none";
+      bubble("Server not reachable — is `npm start` running?", "ai");
+    }
+  }
+
+  function quick(t) { inp.value = t; send(); }
+
+  // Poll for messages pushed to this patient (doctor replies, reminders)
+  setInterval(async () => {
+    if (!clinicId) return;
+    try {
+      const r = await fetch(`/api/sim-poll?clinic=${encodeURIComponent(clinicId)}&phone=${encodeURIComponent(phone)}&since=${encodeURIComponent(lastSeen)}`);
+      if (!r.ok) return;
+      const { messages } = await r.json();
+      for (const m of messages) {
+        bubble(m.text, "ai", m.from === "staff" ? "👨‍⚕️ doctor" : "");
+        if (m.at > lastSeen) lastSeen = m.at;
+      }
+    } catch {}
+  }, 3500);
+</script>
+<script type="module">
+  // Resolve the clinic when the link didn't include one: use the
+  // signed-in doctor's own clinic so chats show on THEIR dashboard.
+  try {
+    const params = new URLSearchParams(location.search);
+    if (!params.get("clinic")) {
+      const cfg = await fetch("/api/config").then(r => r.json());
+      if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+        const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+        const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+        const { data: s } = await sb.auth.getSession();
+        if (s.session) {
+          const r = await fetch("/api/clinic", {
+            headers: { authorization: "Bearer " + s.session.access_token },
+          });
+          if (r.ok) clinicId = (await r.json()).id;
+        }
+      }
+    }
+    // Show the real clinic's name in the chat header
+    const info = await fetch("/api/clinic-info" + (clinicId ? "?clinic=" + encodeURIComponent(clinicId) : "")).then(r => r.ok ? r.json() : null);
+    if (info?.name) {
+      document.querySelector(".head .t").textContent = info.name;
+      document.querySelector(".head .av").textContent = info.name.trim()[0].toUpperCase();
+      document.querySelector("#chat .b.ai").firstChild.textContent =
+        `Hello! 👋 Welcome to ${info.name}. I can help with appointments, pricing, and timings. What can I do for you?`;
+    }
+  } catch { /* fall back to server default clinic */ }
+</script>
+</body>
+</html>

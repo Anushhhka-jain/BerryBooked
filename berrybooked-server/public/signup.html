@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BerryBooked — Create your account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/theme.css" />
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .card { width: 100%; max-width: 580px; padding: 42px 44px 34px; }
+  .head { margin-bottom: 30px; }
+  .head .brand { margin-bottom: 20px; }
+  .head h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -.03em; }
+  .head p { color: var(--color-steel); font-size: .95rem; margin-top: 8px; max-width: 44ch; }
+  .rule { width: 32px; height: 2px; background: var(--color-ember-orange); margin-top: 18px; }
+
+  .field { margin-bottom: 16px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+
+  .primary-wrap { margin-top: 24px; }
+  #msg { margin-top: 14px; text-align: center; }
+  .switch { margin-top: 16px; text-align: center; font-size: .85rem; color: var(--color-slate); }
+</style>
+</head>
+<body>
+<div class="card bb-card">
+  <div class="head">
+    <div class="brand">
+      <div class="logo-mark">b</div>
+      <div class="wordmark">BerryBooked</div>
+    </div>
+    <h1>Create your account</h1>
+    <p>Tell us about yourself — your AI receptionist uses this to represent you well.</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="bb-label" for="fullName">Full name</label>
+      <input class="bb-input" id="fullName" placeholder="Dr. Meera Kulkarni" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label class="bb-label" for="specialty">Specialty</label>
+      <select class="bb-input" id="specialty">
+        <option value="">Select…</option>
+        <option>Physiotherapist</option>
+        <option>General Physician</option>
+        <option>Dentist</option>
+        <option>Dermatologist</option>
+        <option>Pediatrician</option>
+        <option>Gynecologist</option>
+        <option>Orthopedic</option>
+        <option>ENT Specialist</option>
+        <option>Ophthalmologist</option>
+        <option>Psychiatrist</option>
+        <option>Ayurveda / Homeopathy</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="bb-label" for="email">Email</label>
+      <input class="bb-input" id="email" type="email" placeholder="you@clinic.com" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label class="bb-label" for="phone">Phone <span class="opt">(optional)</span></label>
+      <input class="bb-input" id="phone" type="tel" placeholder="+91 98xxxxxx00" autocomplete="tel" />
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="bb-label" for="birthday">Birthday</label>
+      <input class="bb-input" id="birthday" type="date" />
+    </div>
+    <div class="field">
+      <label class="bb-label" for="clinic">Clinic name <span class="opt">(optional)</span></label>
+      <input class="bb-input" id="clinic" placeholder="Kulkarni Physio Care" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="bb-label" for="about">About you <span class="opt">(optional)</span></label>
+    <textarea class="bb-input" id="about" placeholder="15 years of experience in sports injury rehab…"></textarea>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="bb-label" for="pass">Password</label>
+      <input class="bb-input" id="pass" type="password" placeholder="min 6 characters" autocomplete="new-password" />
+    </div>
+    <div class="field">
+      <label class="bb-label" for="pass2">Confirm password</label>
+      <input class="bb-input" id="pass2" type="password" placeholder="repeat it"
+        autocomplete="new-password" onkeydown="if(event.key==='Enter')signup()" />
+    </div>
+  </div>
+
+  <div class="primary-wrap">
+    <button class="bb-btn bb-btn--full" id="btnGo" onclick="signup()">Create account</button>
+  </div>
+  <div class="bb-msg" id="msg"></div>
+  <div class="switch">Already have an account? <a class="link-accent" href="/login.html">Sign in</a></div>
+</div>
+
+<script type="module">
+  let supabase = null;
+  const $ = (id) => document.getElementById(id);
+  const msg = $("msg");
+  const show = (t, cls) => { msg.textContent = t; msg.className = "bb-msg " + (cls || ""); };
+
+  try {
+    const cfg = await fetch("/api/config").then(r => r.json());
+    if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      supabase = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    }
+  } catch { /* handled on submit */ }
+
+  window.signup = async () => {
+    const fullName = $("fullName").value.trim();
+    const specialty = $("specialty").value;
+    const email = $("email").value.trim();
+    const phone = $("phone").value.trim();
+    const birthday = $("birthday").value;
+    const clinic = $("clinic").value.trim();
+    const about = $("about").value.trim();
+    const pass = $("pass").value;
+    const pass2 = $("pass2").value;
+
+    if (!fullName) return show("Please enter your full name", "bb-msg--err");
+    if (!specialty) return show("Please pick your specialty", "bb-msg--err");
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return show("Please enter a valid email", "bb-msg--err");
+    if (!birthday) return show("Please enter your birthday", "bb-msg--err");
+    const age = Math.floor((Date.now() - new Date(birthday).getTime()) / (365.25 * 24 * 3600 * 1000));
+    if (isNaN(age) || age < 18 || age > 100) return show("Birthday looks off — you must be 18–100", "bb-msg--err");
+    if (pass.length < 6) return show("Password must be at least 6 characters", "bb-msg--err");
+    if (pass !== pass2) return show("Passwords don't match", "bb-msg--err");
+    if (!supabase) return show("Sign-up needs Supabase — add keys to .env and restart the server", "bb-msg--err");
+
+    const btn = $("btnGo");
+    btn.disabled = true; show("Creating your account…");
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password: pass,
+        options: {
+          data: {   // stored as user_metadata; a DB trigger copies it to doctor_profiles
+            full_name: fullName,
+            specialty,
+            phone: phone || null,
+            birthday,
+            age,
+            clinic_name: clinic || null,
+            about: about || null,
+          },
+        },
+      });
+      if (error) throw new Error(error.message);
+      if (!data.session) {
+        return show("Account created! Check your email to confirm, then sign in.", "bb-msg--ok");
+      }
+      show("Welcome to BerryBooked, " + fullName.split(" ")[0] + "!", "bb-msg--ok");
+      localStorage.setItem("bb_session", "1");
+      setTimeout(() => location.href = "/dashboard.html", 600);
+    } catch (e) {
+      show(e.message, "bb-msg--err");
+    } finally { btn.disabled = false; }
+  };
+</script>
+</body>
+</html>
